@@ -86,3 +86,16 @@ averaged 23.2 moves in 0.12 s each (slowest 0.53 s). Results on your machine wil
 ## License
 
 MIT
+
+## make.fun entrypoint: `main.ts`
+`main.ts` at the repository root is the same Kociemba two-phase solver, ported to TypeScript for make.fun's
+"Build the best Rubik's Cube solver" bounty harness: Node 22, no dependencies, no build step. It reads every
+`<id>/cube.txt` under `$MAKEFUN_INPUT_DIR` (default `/input`) and writes `<id>/solution.txt` under
+`$MAKEFUN_OUTPUT_DIR` (default `/output`):
+
+```shell
+MAKEFUN_INPUT_DIR=practice/input MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+The search is cut by a fixed count of phase-1 nodes (`CUBESOLVER_NODES`, default 1,200,000 per cube), never by the
+clock, so two executions on the same set write the same bytes.
